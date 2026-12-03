@@ -21,6 +21,7 @@
   .tag{margin-top:12px;font-size:13px;font-weight:600;color:var(--ink);text-align:center;line-height:1.6}
   .btn.main{background:var(--brand);color:#fff}
   .btn.main small{color:#fff;opacity:.9}
+  hr{border:0;border-top:1px solid #D9D2D1;margin:8px 4px}
   .foot{margin-top:34px;font-size:12px;color:#9a8f8f;text-align:center;line-height:1.7}
 </style>
 </head>
@@ -42,10 +43,14 @@
     {emoji:"📄", name:"썸네일 + 상세페이지 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
     {emoji:"✏️", name:"로고 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
     {emoji:"🎬", name:"숏폼 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi"},
-    {emoji:"🏠", name:"홈페이지 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi"}
+    {emoji:"🏠", name:"홈페이지 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi"},
+    {sep:true},
+    {emoji:"🍅", name:"또다 홈페이지", url:"https://ddoda.netlify.app"},
+    {emoji:"▶️", name:"또다 유튜브", url:"https://www.youtube.com/@tomatodieeeet"}
   ];
   const list = document.getElementById('list');
   LINKS.forEach(l=>{
+    if(l.sep){const d=document.createElement('hr');list.appendChild(d);return;}
     const a=document.createElement('a');
     a.className='btn'+(l.main?' main':'')+(l.soft?' soft':'');
     a.href=l.url;
