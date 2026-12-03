@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>또다'</title>
+<style>
+  :root{--brand:#E44F4C;--dark:#C9423F;--soft:#F8CFCE;--bg:#F6F3F2;--ink:#2B2626}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;background:#D9D5D4;color:var(--ink);display:flex;justify-content:center;min-height:100vh}
+  .wrap{width:100%;max-width:480px;background:var(--bg);padding:48px 22px 36px;display:flex;flex-direction:column;align-items:center}
+  .avatar{width:100px;height:100px;border-radius:30px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 6px 18px rgba(228,79,76,.22)}
+  h1{margin-top:16px;font-size:20px;font-weight:800}
+  .bio{margin-top:6px;font-size:14px;color:#6b6262;text-align:center;line-height:1.5}
+  .cta{margin-top:16px;background:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;color:var(--dark);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .list{width:100%;margin-top:26px;display:flex;flex-direction:column;gap:14px}
+  .btn{display:block;background:#fff;border-radius:999px;padding:17px 20px;text-align:center;text-decoration:none;color:var(--ink);font-size:16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:#8a7f7f}
+  .btn.soft{background:var(--soft);color:var(--dark);box-shadow:0 4px 14px rgba(228,79,76,.18)}
+  .tag{margin-top:12px;font-size:13px;font-weight:600;color:var(--ink);text-align:center;line-height:1.6}
+  .btn.main{background:var(--brand);color:#fff}
+  .btn.main small{color:#fff;opacity:.9}
+  .foot{margin-top:34px;font-size:12px;color:#9a8f8f;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="avatar">🍅</div>
+  <h1>또다'</h1>
+  <p class="tag">온라인스토어 사장님을 위한<br>마케팅 전략을 넣은 디자인</p>
+  <a class="cta" href="https://open.kakao.com/o/sWIloKTi">협업 제안</a>
+
+  <div class="list" id="list"></div>
+
+  <p class="foot">🍅 고민은 링크로 편하게 !</p>
+</div>
+<script>
+  // 링크 추가/수정은 여기만 고치면 돼요 (name = 네글자 이름, desc = 괄호 설명)
+  const LINKS = [
+    {emoji:"🖼️", name:"썸네일 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
+    {emoji:"📄", name:"썸네일 + 상세페이지 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
+    {emoji:"✏️", name:"로고 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
+    {emoji:"🎬", name:"숏폼 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi"},
+    {emoji:"🏠", name:"홈페이지 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi"}
+  ];
+  const list = document.getElementById('list');
+  LINKS.forEach(l=>{
+    const a=document.createElement('a');
+    a.className='btn'+(l.main?' main':'')+(l.soft?' soft':'');
+    a.href=l.url;
+    a.textContent=`${l.emoji} ${l.name}`;
+    list.appendChild(a);
+  });
+</script>
+</body>
+</html>
