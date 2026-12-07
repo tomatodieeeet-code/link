@@ -25,6 +25,12 @@
   .foot{margin-top:34px;font-size:12px;color:#9a8f8f;text-align:center;line-height:1.7}
   .hero{width:100%;max-width:300px;height:auto;aspect-ratio:1;border-radius:30px;box-shadow:0 6px 18px rgba(228,79,76,.22)}
   h1{font-size:28px!important;color:var(--dark)}
+  .event{margin-top:22px;font-size:15px;font-weight:800;color:var(--dark);text-align:center}
+  .list{margin-top:14px!important}
+  .price{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:5px}
+  .price s{font-size:14px;font-weight:600;color:#8a7f7f}
+  .price b{font-size:20px;font-weight:800;color:#C9423F}
+  .price i{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#C9423F;border-radius:999px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -33,17 +39,18 @@
   <h1>첫 시안 24시간</h1>
   <a class="cta" href="https://open.kakao.com/o/sWIloKTi">협업 제안</a>
 
+  <p class="event">🔥 연말 입문가는 12월 21일까지, 다섯 분만</p>
   <div class="list" id="list"></div>
 </div>
 <script>
   // 링크 추가/수정은 여기만 고치면 돼요 (name = 네글자 이름, desc = 괄호 설명)
   const LINKS = [
-    {emoji:"🖼️", name:"썸네일 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
-    {emoji:"📄", name:"썸네일 + 상세페이지 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
-    {emoji:"✏️", name:"로고 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
-    {emoji:"💳", name:"로고 + 명함 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
-    {emoji:"🎬", name:"숏폼 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi"},
-    {emoji:"🏠", name:"홈페이지 디자인 문의", url:"https://open.kakao.com/o/sWIloKTi"},
+    {emoji:"🖼️", name:"썸네일 디자인 문의", old:"3만", price:"2만 원", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
+    {emoji:"✏️", name:"로고 디자인 문의", old:"6만", price:"5만 원", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
+    {emoji:"📄", name:"썸네일 + 상세페이지 디자인 문의", price:"25만 원부터", note:"상세페이지 12컷 + 썸네일", url:"https://open.kakao.com/o/sWIloKTi"},
+    {emoji:"💳", name:"로고 + 명함 디자인 문의", price:"11만 원부터", note:"명함 인쇄·택배까지 포함", url:"https://open.kakao.com/o/sWIloKTi"},
+    {emoji:"🎬", name:"숏폼 디자인 문의", price:"7만 원", note:"15~25초 1편", url:"https://open.kakao.com/o/sWIloKTi"},
+    {emoji:"🏠", name:"홈페이지 디자인 문의", price:"15만 원", note:"한 장짜리 홈페이지", url:"https://open.kakao.com/o/sWIloKTi"},
     {sep:true},
     {emoji:"🍅", name:"또다' 홈페이지", url:"https://ddoda-site-2611.web.app/"},
     {emoji:"🧵", name:"또다' 스레드", url:"https://www.threads.com/@tomatodieeeet"},
@@ -58,6 +65,12 @@
     a.className='btn'+(l.main?' main':'')+(l.soft?' soft':'');
     a.href=l.url;
     a.textContent=`${l.emoji} ${l.name}`;
+    if(l.price){const p=document.createElement('span');p.className='price';
+      if(l.old){const d=document.createElement('s');d.textContent=l.old;p.appendChild(d);}
+      const b=document.createElement('b');b.textContent=l.price;p.appendChild(b);
+      if(l.old){const t=document.createElement('i');t.textContent='연말가';p.appendChild(t);}
+      a.appendChild(p);}
+    if(l.note){const m=document.createElement('small');m.textContent=l.note;a.appendChild(m);}
     list.appendChild(a);
   });
 </script>
