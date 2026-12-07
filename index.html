@@ -5,76 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>또다'</title>
 <style>
-  :root{--brand:#E44F4C;--dark:#C9423F;--soft:#F8CFCE;--bg:#F6F3F2;--ink:#2B2626}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;background:#D9D5D4;color:var(--ink);display:flex;justify-content:center;min-height:100vh}
-  .wrap{width:100%;max-width:480px;background:var(--bg);padding:48px 22px 36px;display:flex;flex-direction:column;align-items:center}
-  .avatar{width:100px;height:100px;border-radius:30px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 6px 18px rgba(228,79,76,.22)}
-  h1{margin-top:16px;font-size:20px;font-weight:800}
-  .bio{margin-top:6px;font-size:14px;color:#6b6262;text-align:center;line-height:1.5}
-  .cta{margin-top:16px;background:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;color:var(--dark);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-  .list{width:100%;margin-top:26px;display:flex;flex-direction:column;gap:14px}
-  .btn{display:block;background:#fff;border-radius:999px;padding:17px 20px;text-align:center;text-decoration:none;color:var(--ink);font-size:16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .15s}
-  .btn:active{transform:scale(.97)}
-  .btn small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:#8a7f7f}
-  .btn.soft{background:var(--soft);color:var(--dark);box-shadow:0 4px 14px rgba(228,79,76,.18)}
-  .tag{margin-top:12px;font-size:13px;font-weight:600;color:var(--ink);text-align:center;line-height:1.6}
-  .btn.main{background:var(--brand);color:#fff}
-  .btn.main small{color:#fff;opacity:.9}
-  hr{border:0;border-top:1px solid #D9D2D1;margin:52px 4px}
-  .foot{margin-top:34px;font-size:12px;color:#9a8f8f;text-align:center;line-height:1.7}
-  .hero{width:100%;max-width:300px;height:auto;aspect-ratio:1;border-radius:30px;box-shadow:0 6px 18px rgba(228,79,76,.22)}
-  h1{font-size:28px!important;color:var(--dark)}
-  .event{margin-top:22px;font-size:15px;font-weight:800;color:var(--dark);text-align:center}
-  .list{margin-top:14px!important}
-  .price{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:5px}
-  .price s{font-size:14px;font-weight:600;color:#8a7f7f}
-  .price b{font-size:20px;font-weight:800;color:#C9423F}
-  .price i{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#C9423F;border-radius:999px;padding:2px 8px}
-  .btn.light{background:#FBE6E5;box-shadow:0 4px 14px rgba(228,79,76,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;background:#F6F3F2;color:#2B2626}
+main{max-width:420px;margin:0 auto;padding:40px 24px;text-align:center}
+img{width:200px;height:200px;border-radius:28px}
+h1{margin:18px 0 24px;font-size:26px;color:#C9423F}
+.row{display:flex;justify-content:space-between;padding:17px 4px;border-bottom:1px solid #E3DCDB;font-size:16px}
+.row{align-items:center;text-align:left}
+.row small{display:block;font-size:12px;color:#8a7f7f;margin-top:3px}
+.row b{color:#C9423F}
+.row s{color:#9a8f8f;font-weight:500;margin-right:4px}
+.row em{font-style:normal;font-size:12px;color:#C9423F;background:#F8CFCE;border-radius:99px;padding:3px 8px;margin-left:6px}
+.cta{display:block;margin-top:28px;padding:18px;border-radius:999px;background:#C9423F;color:#fff;font-size:17px;font-weight:800;text-decoration:none}
+nav{margin-top:28px;display:flex;justify-content:center;flex-wrap:wrap;gap:16px;font-size:13px}
+nav a{color:#7a7070;text-decoration:none}
+.note{margin-top:16px;font-size:13px;color:#7a7070}
+.note+.cta{margin-top:16px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <img class="hero" src="hero-profile.webp" width="1080" height="1080" alt="빵긋과 솥봄 로고를 보여주는 AI 일러스트">
+<main>
+  <img src="hero-profile.webp" alt="빵긋과 솥봄 로고를 보여주는 AI 일러스트">
   <h1>첫 시안 24시간</h1>
-  <a class="cta" href="https://open.kakao.com/o/sWIloKTi">협업 제안</a>
-
-  <p class="event">🔥 로고 연말가는 12월 21일까지, 다섯 분만</p>
-  <div class="list" id="list"></div>
-</div>
-<script>
-  // 링크 추가/수정은 여기만 고치면 돼요 (name = 네글자 이름, desc = 괄호 설명)
-  const LINKS = [
-    {emoji:"✏️", name:"로고 디자인 문의", old:"6만", price:"5만 원", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
-    {emoji:"📄", name:"상세페이지 3컷 문의", price:"5만 원", note:"새 상품 · 수정 1번", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
-    {emoji:"📄", name:"상세페이지 8컷 문의", light:true, price:"15만 원", note:"상품 1개", url:"https://open.kakao.com/o/sWIloKTi"},
-    {emoji:"📄", name:"썸네일 + 상세페이지 디자인 문의", light:true, price:"25만 원부터", note:"상세페이지 12컷 + 썸네일", url:"https://open.kakao.com/o/sWIloKTi"},
-    {emoji:"💳", name:"로고 + 명함 디자인 문의", light:true, price:"11만 원부터", note:"명함 인쇄·택배까지 포함", url:"https://open.kakao.com/o/sWIloKTi"},
-    {emoji:"🎬", name:"숏폼 디자인 문의", price:"7만 원", note:"15~25초 1편", url:"https://open.kakao.com/o/sWIloKTi"},
-    {emoji:"🏠", name:"홈페이지 디자인 문의", price:"15만 원", note:"한 장짜리 홈페이지", url:"https://open.kakao.com/o/sWIloKTi"},
-    {sep:true},
-    {emoji:"🍅", name:"또다' 홈페이지", url:"https://ddoda-site-2611.web.app/"},
-    {emoji:"🧵", name:"또다' 스레드", url:"https://www.threads.com/@tomatodieeeet"},
-    {emoji:"▶️", name:"또다' 유튜브", url:"https://www.youtube.com/@tomatodieeeet"},
-    {emoji:"📷", name:"또다' 인스타", url:"https://www.instagram.com/tomatodieeeet/"},
-    {emoji:"📝", name:"또다' 블로그", url:"https://blog.naver.com/tomatodieeeet"}
-  ];
-  const list = document.getElementById('list');
-  LINKS.forEach(l=>{
-    if(l.sep){const d=document.createElement('hr');list.appendChild(d);return;}
-    const a=document.createElement('a');
-    a.className='btn'+(l.main?' main':'')+(l.soft?' soft':'')+(l.light?' light':'');
-    a.href=l.url;
-    a.textContent=`${l.emoji} ${l.name}`;
-    if(l.price){const p=document.createElement('span');p.className='price';
-      if(l.old){const d=document.createElement('s');d.textContent=l.old;p.appendChild(d);}
-      const b=document.createElement('b');b.textContent=l.price;p.appendChild(b);
-      if(l.old){const t=document.createElement('i');t.textContent='연말가';p.appendChild(t);}
-      a.appendChild(p);}
-    if(l.note){const m=document.createElement('small');m.textContent=l.note;a.appendChild(m);}
-    list.appendChild(a);
-  });
-</script>
+  <div class="row"><span>로고 <em>12/21까지 · 다섯 분</em></span><b><s>6만</s> 5만 원</b></div>
+  <div class="row"><span>로고 + 명함<small>인쇄·택배 포함</small></span><b>11만 원부터</b></div>
+  <div class="row"><span>상세페이지 3컷<small>상품 1개</small></span><b>5만 원</b></div>
+  <div class="row"><span>상세페이지 8컷<small>상품 1개</small></span><b>15만 원</b></div>
+  <div class="row"><span>상세페이지 12컷<small>썸네일 포함</small></span><b>25만 원부터</b></div>
+  <div class="row"><span>홈페이지</span><b>15만 원</b></div>
+  <p class="note">모든 작업 · 수정 2번 포함</p>
+  <a class="cta" href="https://open.kakao.com/o/sWIloKTi">문의하기</a>
+  <nav>
+    <a href="https://ddoda-site-2611.web.app/">홈페이지</a>
+    <a href="https://www.threads.com/@tomatodieeeet">스레드</a>
+    <a href="https://www.instagram.com/tomatodieeeet/">인스타</a>
+    <a href="https://www.youtube.com/@tomatodieeeet">유튜브</a>
+    <a href="https://blog.naver.com/tomatodieeeet">블로그</a>
+  </nav>
+</main>
 </body>
 </html>
