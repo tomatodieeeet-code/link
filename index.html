@@ -31,6 +31,7 @@
   .price s{font-size:14px;font-weight:600;color:#8a7f7f}
   .price b{font-size:20px;font-weight:800;color:#C9423F}
   .price i{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#C9423F;border-radius:999px;padding:2px 8px}
+  .btn.light{background:#FBE6E5;box-shadow:0 4px 14px rgba(228,79,76,.12)}
 </style>
 </head>
 <body>
@@ -47,8 +48,8 @@
   const LINKS = [
     {emoji:"🖼️", name:"썸네일 디자인 문의", old:"3만", price:"2만 원", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
     {emoji:"✏️", name:"로고 디자인 문의", old:"6만", price:"5만 원", url:"https://open.kakao.com/o/sWIloKTi", soft:true},
-    {emoji:"📄", name:"썸네일 + 상세페이지 디자인 문의", price:"25만 원부터", note:"상세페이지 12컷 + 썸네일", url:"https://open.kakao.com/o/sWIloKTi"},
-    {emoji:"💳", name:"로고 + 명함 디자인 문의", price:"11만 원부터", note:"명함 인쇄·택배까지 포함", url:"https://open.kakao.com/o/sWIloKTi"},
+    {emoji:"📄", name:"썸네일 + 상세페이지 디자인 문의", light:true, price:"25만 원부터", note:"상세페이지 12컷 + 썸네일", url:"https://open.kakao.com/o/sWIloKTi"},
+    {emoji:"💳", name:"로고 + 명함 디자인 문의", light:true, price:"11만 원부터", note:"명함 인쇄·택배까지 포함", url:"https://open.kakao.com/o/sWIloKTi"},
     {emoji:"🎬", name:"숏폼 디자인 문의", price:"7만 원", note:"15~25초 1편", url:"https://open.kakao.com/o/sWIloKTi"},
     {emoji:"🏠", name:"홈페이지 디자인 문의", price:"15만 원", note:"한 장짜리 홈페이지", url:"https://open.kakao.com/o/sWIloKTi"},
     {sep:true},
@@ -62,7 +63,7 @@
   LINKS.forEach(l=>{
     if(l.sep){const d=document.createElement('hr');list.appendChild(d);return;}
     const a=document.createElement('a');
-    a.className='btn'+(l.main?' main':'')+(l.soft?' soft':'');
+    a.className='btn'+(l.main?' main':'')+(l.soft?' soft':'')+(l.light?' light':'');
     a.href=l.url;
     a.textContent=`${l.emoji} ${l.name}`;
     if(l.price){const p=document.createElement('span');p.className='price';
